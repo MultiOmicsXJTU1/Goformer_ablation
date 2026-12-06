@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 # ==================== 修改这里，直接运行 ====================
-PROJECT_ROOT = Path('/home/shishulin/clm')
+PROJECT_ROOT = Path('/home/xiaoyuchen//goformer/Goformer_ablation/陈浩然师兄代码')  # GOFormer_ablation根目录
 MODEL_ARGS_PATH = PROJECT_ROOT / 'args/cell_type_annotation/model_args_highacc.json'
 SEED = 42
 OUTPUT_DIR = PROJECT_ROOT / f'data/graph/random_graph_seed{SEED}'
