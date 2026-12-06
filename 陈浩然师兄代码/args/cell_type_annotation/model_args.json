@@ -1,0 +1,24 @@
+{
+  "graph": {
+    "nx_graph": "/home/shishulin/clm/data/graph/graph.pkl",
+    "subtype": "BP",
+    "min_num": 15,
+    "max_num": 2000,
+    "jaccard_thr": 0.7,
+    "min_out": 2,
+    "min_in": 2,
+    "gene_id_dict": "/home/shishulin/clm/data/token/gene_id2token.json",
+    "go_id_dict": "/home/shishulin/clm/data/token/go_id2token.json"
+  },
+  "model": {
+    "num_classes": 18,
+    "num_genes": 21936,
+    "d_model": 256,
+    "heads": 8,
+    "gat_layers": 2,
+    "transformer_layers": 6,
+    "dropout": 0.02,
+    "init_range": 0.02
+  },
+  "checkpoint": "/mnt/g/model/trainer_output_47m/checkpoint-488484/model.safetensors"
+}

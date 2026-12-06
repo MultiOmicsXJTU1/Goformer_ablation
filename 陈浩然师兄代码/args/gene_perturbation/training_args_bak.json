@@ -1,0 +1,34 @@
+{
+  "collator": {
+    "mlm": true,
+    "mlm_prob": 0.15,
+    "mask_value": -1,
+    "num_genes": 21936,
+    "return_loss": true
+  },
+  "trainer": {
+    "do_train": true,
+    "do_eval": true,
+    "eval_strategy": "epoch",
+    "per_device_train_batch_size": 24,
+    "per_device_eval_batch_size": 24,
+    "learning_rate": 1e-3,
+    "weight_decay": 1e-3,
+    "num_train_epochs": 10,
+    "warmup_ratio": 0.05,
+    "logging_steps": 100,
+    "output_dir": "/home/shishulin/clm/trainer_output/",
+    "logging_dir": "/home/shishulin/clm/trainer_logging/",
+    "save_strategy": "epoch",
+    "bf16": true,
+    "seed": 42,
+    "disable_tqdm": false,
+    "remove_unused_columns": false,
+    "load_best_model_at_end": true,
+    "dataloader_num_workers": 8,
+    "report_to": "wandb",
+    "skip_memory_metrics": true,
+    "run_name": "goformer-pretrain"
+  },
+  "dataset": "/mnt/g/data/finetune/cell_type_annotation/myeloid/processed/myeloid_dataset"
+}
