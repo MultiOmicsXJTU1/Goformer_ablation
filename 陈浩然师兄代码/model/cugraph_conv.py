@@ -10,7 +10,7 @@ import torch.nn.functional as F
 import torch_geometric.nn as gnn
 import torch_geometric.nn.inits as init
 from pylibcugraphops.pytorch.utils import maybe_zeros_like, maybe_zeros, maybe_empty_like, maybe_empty, \
-    get_tensor_meta_data, maybe_detach, get_operator_from_module
+    get_tensor_meta_data, maybe_detach
 from torch.autograd.function import once_differentiable
 from torch.amp import custom_fwd
 from torch_geometric import EdgeIndex
@@ -822,6 +822,8 @@ class _mha_gat_n2n_bipartite_autograd_with_attention_weights(torch.autograd.Func
 
         if graph.num_dst_nodes > 0:
             if edge_feat is None:
+                from pylibcugraphops.pytorch.utils import get_operator_from_module
+
                 fwd_fun = get_operator_from_module(
                     ops,
                     "mha_gat_n2n_fwd",
@@ -842,6 +844,8 @@ class _mha_gat_n2n_bipartite_autograd_with_attention_weights(torch.autograd.Func
                 )
 
             else:
+                from pylibcugraphops.pytorch.utils import get_operator_from_module
+
                 fwd_fun = get_operator_from_module(
                     ops,
                     "mha_gat_n2n_efeat_fwd",
@@ -934,6 +938,8 @@ class _mha_gat_n2n_bipartite_autograd_with_attention_weights(torch.autograd.Func
             stream = torch.cuda.current_stream().cuda_stream
 
             if edge_feat is None:
+                from pylibcugraphops.pytorch.utils import get_operator_from_module
+
                 bwd_fun = get_operator_from_module(
                     ops,
                     "mha_gat_n2n_bwd",
@@ -965,6 +971,8 @@ class _mha_gat_n2n_bipartite_autograd_with_attention_weights(torch.autograd.Func
                     grad_attn_weights = grad_wspace_weight.sum(dim=0)
 
             else:
+                from pylibcugraphops.pytorch.utils import get_operator_from_module
+
                 bwd_fun = get_operator_from_module(
                     ops,
                     "mha_gat_n2n_efeat_bwd",

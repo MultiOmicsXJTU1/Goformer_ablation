@@ -1,0 +1,1 @@
+base_folder = '/home/xiaoyuchen/goformer/Goformer_ablation/陈浩然师兄代码'

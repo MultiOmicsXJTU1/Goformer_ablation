@@ -1,14 +1,14 @@
 {
   "graph": {
-    "nx_graph": "/home/shishulin/clm/data/graph/graph.pkl",
+    "nx_graph": "data/graph/graph.pkl",
     "subtype": "BP",
     "min_num": 15,
     "max_num": 2000,
     "jaccard_thr": 0.7,
     "min_out": 2,
     "min_in": 2,
-    "gene_id_dict": "/home/shishulin/clm/data/token/gene_id2token.json",
-    "go_id_dict": "/home/shishulin/clm/data/token/go_id2token.json"
+    "gene_id_dict": "data/token/gene_id2token.json",
+    "go_id_dict": "data/token/go_id2token.json"
   },
   "model": {
     "num_genes": 21936,

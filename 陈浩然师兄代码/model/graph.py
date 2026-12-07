@@ -5,7 +5,7 @@ import torch
 import torch_geometric as pyg
 import networkx as nx
 import numpy as np
-
+from settings import base_folder
 
 class GoGraph:
     """
@@ -15,7 +15,7 @@ class GoGraph:
     def __init__(self, nx_graph, subtype, min_num, max_num, jaccard_thr, min_out, min_in, gene_id_dict, go_id_dict):
         print('==================== prepare to preprocessing graph ====================')
         # todo 删除
-        with open(f'/home/shishulin/clm/utils/{subtype}-{min_num}-{max_num}-{jaccard_thr}-{min_out}-{min_in}.pkl', 'rb') as f:
+        with open(f'{base_folder}/utils/{subtype}-{min_num}-{max_num}-{jaccard_thr}-{min_out}-{min_in}.pkl', 'rb') as f:
             self.nx_graph = pickle.load(f)
         self.nx_graph = self.__generate_transitive_closure_graph(self.nx_graph)
         edges_to_remove = set()
