@@ -11,13 +11,23 @@ class GoPreTrainer(Trainer):
     预训练器
     """
 
+    def __init__(self, *args, type="all", **kwargs):
+        if type not in ("all", "mse", "cl"):
+            raise ValueError(f"Unknown loss type: {type}")
+        super().__init__(*args, **kwargs)
+        self.loss_type = type
+
     def compute_loss(
             self,
             model: nn.Module,
             inputs: dict[str, Union[torch.Tensor, Any]],
             return_outputs: bool = False,
             num_items_in_batch: Optional[torch.Tensor] = None,
+            type: Optional[str] = None,
     ):
+        type = self.loss_type if type is None else type
+        if type not in ("all", "mse", "cl"):
+            raise ValueError(f"Unknown loss type: {type}")
         gene_expr = inputs['gene_expr']
         mask_expr = inputs['mask_expr']
         mask_expr_k = inputs['mask_expr_k']
@@ -30,7 +40,12 @@ class GoPreTrainer(Trainer):
         mse_loss = loss_mse(gene_pred[mask], gene_expr[mask])
 
         cl_loss = loss_ce(cl_logits, cl_labels)
-        loss = mse_loss + 0.01 * cl_loss
+        if type == "mse":
+            loss = mse_loss
+        elif type == "cl":
+            loss = cl_loss
+        else:
+            loss = mse_loss + 0.01 * cl_loss
         if not hasattr(self, 'loss_buffer'):
             self.loss_buffer = []
 
@@ -41,7 +56,7 @@ class GoPreTrainer(Trainer):
 
         return (loss, gene_pred) if return_outputs else loss
 
-    def log(self, logs: Dict[str, float]) -> None:
+    def log(self, logs: Dict[str, float], *args, **kwargs) -> None:
         if hasattr(self, 'loss_buffer') and len(self.loss_buffer) > 0:
             avg_mse = sum(d["mse_loss"] for d in self.loss_buffer) / len(self.loss_buffer)
             avg_cl = sum(d["cl_loss"] for d in self.loss_buffer) / len(self.loss_buffer)
@@ -59,4 +74,4 @@ class GoPreTrainer(Trainer):
 
             self.loss_buffer = []
 
-        super().log(logs)
+        super().log(logs, *args, **kwargs)
